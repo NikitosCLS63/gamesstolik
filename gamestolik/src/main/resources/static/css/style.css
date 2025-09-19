@@ -1,0 +1,2208 @@
+/* ========================================
+   🎯 BOARD GAME STORE 2026 - UNIQUE DESIGN
+   Современный дизайн для настольных игр
+   ======================================== */
+
+/* 🎨 ЦВЕТОВАЯ ПАЛИТРА */
+:root {
+    /* Основные цвета */
+    --asphalt-dark: #2b2b2b;
+    --asphalt-medium: #3a3a3a;
+    --asphalt-light: #4a4a4a;
+    --paper-white: #f8f6f0;
+    
+    /* Яркие акценты для игрового настроения */
+    --game-orange: #ff6b35;
+    --game-turquoise: #00d4aa;
+    --game-purple: #9b59b6;
+    --game-blue: #3498db;
+    --neon-pink: #ff1744;
+    --gold: #f39c12;
+    
+    /* Специальные эффекты */
+    --shadow-game: 0 15px 35px rgba(0,0,0,0.4);
+    --shadow-card: 0 8px 25px rgba(0,0,0,0.3);
+    --glow-orange: 0 0 20px rgba(255, 107, 53, 0.4);
+    --glow-turquoise: 0 0 20px rgba(0, 212, 170, 0.4);
+    
+    /* Текстуры и градиенты */
+    --cardboard-texture: 
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%),
+        linear-gradient(45deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+    
+    --neon-border: 
+        linear-gradient(45deg, var(--game-orange), var(--game-turquoise), var(--game-purple), var(--game-blue));
+}
+
+/* 🌐 ГЛОБАЛЬНЫЕ СТИЛИ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: var(--asphalt-dark);
+    color: var(--paper-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+    
+    /* Текстура фона как у игрового стола */
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(255,107,53,0.03) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(0,212,170,0.03) 0%, transparent 50%),
+        linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.01) 50%, transparent 60%);
+    min-height: 100vh;
+    animation: page-fade-in 0.8s ease-out;
+}
+
+/* 📦 КОНТЕЙНЕРЫ */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+}
+
+.content-box {
+    background: var(--asphalt-medium);
+    border-radius: 30px; /* Максимально круглые */
+    padding: 40px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+    
+    /* Эффект картонной коробки */
+    background-image: var(--cardboard-texture);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    box-shadow: var(--shadow-game);
+    
+    /* Уникальная рамка с clip-path */
+    clip-path: polygon(0 15px, 15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px));
+}
+
+/* ✨ ЗАГОЛОВКИ С ИГРОВЫМИ ЭФФЕКТАМИ */
+h1, h2, h3 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    position: relative;
+    display: inline-block;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    background: var(--neon-border);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: rainbow-text 3s ease-in-out infinite;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--paper-white);
+    margin-bottom: 25px;
+    
+    /* Эффект игровой доски */
+    text-shadow: 
+        2px 2px 0 var(--game-orange),
+        4px 4px 0 var(--game-turquoise),
+        6px 6px 10px rgba(0,0,0,0.3);
+}
+
+h3 {
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    color: var(--game-turquoise);
+    margin-bottom: 20px;
+}
+
+/* Интерактивные буквы в заголовках */
+h1:hover, h2:hover {
+    transform: perspective(500px) rotateX(15deg);
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* 🎯 КНОПКИ КАК ИГРОВЫЕ ЖЕТОНЫ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 28px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    /* Эффект игрового жетона */
+    background: var(--asphalt-light);
+    box-shadow: 
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.1),
+        inset 0 -1px 0 rgba(0,0,0,0.2);
+    
+    /* 🔳 ПОЛНОСТЬЮ ЗАКРУГЛЕННЫЕ КНОПКИ - ОСНОВНОЙ КЛАСС */
+    border-radius: 35px; /* Еще более круглые */
+
+}
+
+/* Анимированная подложка для кнопок */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.6s ease;
+    z-index: 0;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:hover {
+    transform: translateY(-4px) scale(1.05);
+
+}
+
+/* Цветные варианты кнопок */
+.btn-primary {
+    background: linear-gradient(135deg, var(--game-orange), #ff8c42);
+    color: white;
+    box-shadow: var(--glow-orange), var(--shadow-card);
+}
+
+.btn-primary:hover {
+    box-shadow: 
+        0 0 30px rgba(255, 107, 53, 0.6),
+        0 15px 35px rgba(0,0,0,0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--game-turquoise), #1dd1a1);
+    color: white;
+    box-shadow: var(--glow-turquoise), var(--shadow-card);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--neon-pink), #ff4569);
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 23, 68, 0.4), var(--shadow-card);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--game-purple), #8e44ad);
+    color: white;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #e67e22, #f39c12);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
+}
+
+/* 🔸 ДОПОЛНИТЕЛЬНЫЕ КЛАССЫ КНОПОК */
+.btn-login, .btn-home, .btn-catalog, .btn-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 28px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 18px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    /* Эффект игрового жетона */
+    background: linear-gradient(135deg, var(--game-orange), #ff8c42);
+    color: white;
+    box-shadow: var(--glow-orange), var(--shadow-card);
+    
+    /* 🔳 ПОЛНОСТЬЮ ЗАКРУГЛЕННЫЕ КНОПКИ - ДОПОЛНИТЕЛЬНЫЕ */
+    border-radius: 35px; /* Максимально круглые */
+
+}
+
+.btn-login:hover, .btn-home:hover, .btn-catalog:hover, .btn-back:hover {
+    transform: translateY(-4px) scale(1.05);
+
+    box-shadow: 
+        0 0 30px rgba(255, 107, 53, 0.6),
+        0 15px 35px rgba(0,0,0,0.4);
+}
+
+/* Специфичные цвета для разных типов кнопок */
+.btn-login {
+    background: linear-gradient(135deg, var(--game-purple), #8e44ad);
+    box-shadow: 0 0 20px rgba(155, 89, 182, 0.4), var(--shadow-card);
+}
+
+.btn-login:hover {
+    box-shadow: 
+        0 0 30px rgba(155, 89, 182, 0.6),
+        0 15px 35px rgba(0,0,0,0.4);
+}
+
+.btn-home {
+    background: linear-gradient(135deg, var(--game-turquoise), #1dd1a1);
+    box-shadow: var(--glow-turquoise), var(--shadow-card);
+}
+
+.btn-home:hover {
+    box-shadow: 
+        0 0 30px rgba(0, 212, 170, 0.6),
+        0 15px 35px rgba(0,0,0,0.4);
+}
+
+.btn-catalog {
+    background: linear-gradient(135deg, var(--game-blue), #2980b9);
+    box-shadow: 0 0 20px rgba(52, 152, 219, 0.4), var(--shadow-card);
+}
+
+.btn-catalog:hover {
+    box-shadow: 
+        0 0 30px rgba(52, 152, 219, 0.6),
+        0 15px 35px rgba(0,0,0,0.4);
+}
+
+.btn-back {
+    background: linear-gradient(135deg, var(--asphalt-light), #5a6c7d);
+    color: white;
+    box-shadow: 0 0 15px rgba(90, 108, 125, 0.3), var(--shadow-card);
+}
+
+.btn-back:hover {
+    box-shadow: 
+        0 0 25px rgba(90, 108, 125, 0.5),
+        0 15px 35px rgba(0,0,0,0.4);
+}
+
+.btn-sm {
+    padding: 12px 20px;
+    font-size: 14px;
+    
+    /* 🔳 ПОЛНОСТЬЮ ЗАКРУГЛЕННЫЕ МАЛЕНЬКИЕ КНОПКИ */
+
+}
+
+.btn-lg {
+    padding: 16px 32px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* 🃏 КАРТОЧКИ ТОВАРОВ С 3D ЭФФЕКТОМ */
+.game-card {
+    background: var(--asphalt-medium);
+    border-radius: 25px; /* Максимально круглые */
+    overflow: hidden;
+    position: relative;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    
+    /* Эффект настольной карточки */
+    background-image: var(--cardboard-texture);
+    border: 2px solid transparent;
+    
+    /* Уникальная тень */
+    box-shadow: 
+        0 10px 30px rgba(0,0,0,0.3),
+        0 0 0 1px rgba(255,255,255,0.05);
+    
+    /* Псевдо-3D через перспективу */
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--neon-border);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+    border-radius: 25px; /* Максимально круглые */
+    
+    /* Маска для неонового свечения */
+    mask: linear-gradient(black, black) content-box, linear-gradient(black, black);
+    mask-composite: exclude;
+    padding: 2px;
+}
+
+.game-card:hover::before {
+    opacity: 0.7;
+}
+
+.game-card:hover {
+    transform: 
+        perspective(1000px) 
+        rotateX(5deg) 
+        rotateY(-5deg) 
+        translateY(-10px) 
+        scale(1.02);
+    
+    box-shadow: 
+        0 20px 50px rgba(0,0,0,0.4),
+        0 0 30px rgba(255, 107, 53, 0.2);
+}
+
+/* 🖼️ ИЗОБРАЖЕНИЯ В КАРТОЧКАХ */
+.game-image {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+}
+
+.game-image img, .game-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    
+    /* Эффект винтажного фото */
+    filter: contrast(1.1) saturate(1.2);
+}
+
+.game-card:hover .game-image img {
+    transform: scale(1.1) rotate(2deg);
+}
+
+.game-image-small {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+/* 📝 ИНФОРМАЦИЯ О ТОВАРЕ */
+.game-info {
+    padding: 25px;
+    position: relative;
+    
+    /* Эффект состаренной бумаги с тёмным фоном */
+    background: rgba(0, 0, 0, 0.85);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.game-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+    
+    /* Эффект тиснения */
+    text-shadow: 
+        1px 1px 0 rgba(0,0,0,0.5),
+        2px 2px 0 rgba(255,255,255,0.1);
+}
+
+.game-genre, .game-category {
+    font-size: 16px;
+    color: #e8e8e8;
+    font-weight: 500;
+    margin: 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.game-description {
+    font-size: 15px;
+    color: #f0f0f0;
+    line-height: 1.6;
+    margin: 15px 0;
+    opacity: 0.9;
+    
+    /* 📝 ОБРЕЗКА ОПИСАНИЯ ДЛЯ КАРТОЧЕК */
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Ограничиваем 3 строками */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 4.8em; /* Примерно 3 строки * 1.6 line-height */
+}
+
+.game-price, .price {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+    margin: 15px 0;
+}
+
+.price::before {
+    content: '₽';
+    font-size: 16px;
+    position: relative;
+    top: -2px;
+    margin-right: 2px;
+}
+
+/* 🎮 СЕТКА ИГЕР */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+    padding: 20px 0;
+}
+
+.game-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* 🛒 КОРЗИНА И ИЗБРАННОЕ */
+.cart-summary, .wishlist-summary {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+.cart-summary h3, .wishlist-summary h3 {
+    color: #fff;
+    margin: 0;
+    font-size: 20px;
+}
+
+.total-price {
+    font-size: 24px;
+    color: var(--game-turquoise);
+    font-weight: 700;
+}
+
+.cart-table {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 200px 120px 100px;
+    gap: 20px;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.item-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.item-details h4 {
+    color: #fff;
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.item-price {
+    color: var(--game-turquoise);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+}
+
+.item-category {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    margin: 0;
+}
+
+.quantity-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.quantity-form label {
+    color: rgba(255,255,255,0.8);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.quantity-input {
+    padding: 8px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 16px;
+    width: 80px;
+}
+
+.quantity-input:focus {
+    outline: none;
+    border-color: var(--game-turquoise);
+    background: rgba(255,255,255,0.15);
+}
+
+.item-total {
+    text-align: center;
+    color: var(--game-turquoise);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.item-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.cart-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+/* Статусы товара */
+.in-stock, .stock-available {
+    color: var(--game-turquoise);
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(0, 212, 170, 0.5);
+}
+
+.out-of-stock, .stock-unavailable {
+    color: var(--neon-pink);
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 23, 68, 0.5);
+}
+
+.btn-disabled {
+    background: linear-gradient(135deg, rgba(95, 106, 118, 0.8), rgba(73, 80, 87, 0.6));
+    color: #fff;
+    cursor: not-allowed;
+    border-color: rgba(95, 106, 118, 0.3);
+}
+
+/* 🌟 ЭФФЕКТЫ ДЛЯ ФОРМ */
+input, select, textarea {
+    background: var(--asphalt-dark);
+    border: 2px solid var(--asphalt-light);
+    border-radius: 12px;
+    padding: 15px 20px;
+    color: var(--paper-white);
+    font-size: 16px;
+    transition: all 0.3s ease;
+    outline: none;
+    width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--game-orange);
+    box-shadow: 
+        0 0 20px rgba(255, 107, 53, 0.3),
+        inset 0 0 20px rgba(255, 107, 53, 0.1);
+    transform: translateY(-2px);
+}
+
+/* 🎯 СТИЛИ ДЛЯ ВСЕХ КНОПОК SUBMIT И BUTTON */
+button, button[type="submit"], input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 28px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 18px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    /* Базовый дизайн игрового жетона */
+    background: linear-gradient(135deg, var(--game-orange), #ff8c42);
+    color: white;
+    box-shadow: var(--glow-orange), var(--shadow-card);
+    
+    /* 🔳 ПОЛНОСТЬЮ ЗАКРУГЛЕННЫЕ КНОПКИ - ДОПОЛНИТЕЛЬНЫЕ */
+    border-radius: 35px; /* Максимально круглые */
+
+}
+
+/* Эффекты при наведении для кнопок */
+button:hover, button[type="submit"]:hover, input[type="submit"]:hover {
+    transform: translateY(-4px) scale(1.05);
+
+    box-shadow: 
+        0 0 30px rgba(255, 107, 53, 0.6),
+        0 15px 35px rgba(0,0,0,0.4);
+}
+
+/* Анимированная подложка для всех кнопок */
+button::before, button[type="submit"]::before, input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.6s ease;
+    z-index: 0;
+}
+
+button:hover::before, button[type="submit"]:hover::before, input[type="submit"]:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Стили для ссылок-фильтров */
+.clear-filters {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, var(--asphalt-light), #5a6c7d);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px; /* Максимально круглые */
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255,255,255,0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.clear-filters:hover {
+    background: linear-gradient(135deg, #5a6c7d, var(--asphalt-light));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border-color: var(--game-turquoise);
+}
+
+.clear-filters::before {
+    content: '🔄';
+    font-size: 14px;
+}
+
+/* Стили для кнопок удаления */
+.delete-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, var(--neon-pink), #ff4569);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px; /* Максимально круглые */
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-left: 10px;
+}
+
+.delete-btn:hover {
+    background: linear-gradient(135deg, #ff4569, var(--neon-pink));
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 23, 68, 0.4);
+}
+
+.delete-btn::before {
+    content: '🗑️';
+    font-size: 12px;
+}
+
+/* 🔗 СТИЛИ ДЛЯ ОБЫЧНЫХ ССЫЛОК */
+/* Обычные ссылки без классов (например, в навигации) */
+a:not([class*="btn"]):not(.clear-filters):not(.delete-btn):not(.wishlist-btn) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--asphalt-light), #5a6c7d);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px; /* Максимально круглые */
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255,255,255,0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 5px;
+}
+
+a:not([class*="btn"]):not(.clear-filters):not(.delete-btn):not(.wishlist-btn):hover {
+    background: linear-gradient(135deg, var(--game-turquoise), #1dd1a1);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 212, 170, 0.3);
+    border-color: var(--game-turquoise);
+}
+
+/* Специальные стили для различных форм */
+.form-section {
+    background: var(--asphalt-medium);
+    padding: 30px;
+    border-radius: 25px; /* Максимально круглые */
+    margin: 20px 0;
+    background-image: var(--cardboard-texture);
+    box-shadow: var(--shadow-card);
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+.form-section h3 {
+    color: var(--game-orange);
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.form-section form {
+    display: flex;
+    gap: 15px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.form-section input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Специальные стили для таблиц */
+.list-section {
+    background: var(--asphalt-medium);
+    padding: 30px;
+    border-radius: 25px; /* Максимально круглые */
+    margin: 20px 0;
+    background-image: var(--cardboard-texture);
+    box-shadow: var(--shadow-card);
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+.list-section h3 {
+    color: var(--game-turquoise);
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.list-section table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.list-section table th {
+    background: var(--asphalt-dark);
+    color: var(--game-orange);
+    padding: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--game-orange);
+}
+
+.list-section table td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: var(--paper-white);
+}
+
+.list-section table tr:hover {
+    background: rgba(255, 107, 53, 0.1);
+    transform: scale(1.01);
+    transition: all 0.3s ease;
+}
+
+.list-section table form {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.list-section table input[type="text"] {
+    width: auto;
+    min-width: 120px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.list-section table button {
+    padding: 8px 16px;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* 🔍 СТИЛИ ДЛЯ ПОИСКА И ФИЛЬТРОВ */
+.search-section, .filter-section {
+    background: var(--asphalt-medium);
+    padding: 25px;
+    border-radius: 25px; /* Максимально круглые */
+    margin: 20px 0;
+    background-image: var(--cardboard-texture);
+    box-shadow: var(--shadow-card);
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+.search-section h3, .filter-section h3 {
+    color: var(--game-orange);
+    margin-bottom: 20px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.search-filters {
+    display: flex;
+    gap: 15px;
+    align-items: end;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.search-filters input[type="text"],
+.search-filters select {
+    flex: 1;
+    min-width: 200px;
+    max-width: 300px;
+}
+
+.search-filters button {
+    white-space: nowrap;
+}
+
+.search-filters .clear-filters {
+    white-space: nowrap;
+}
+
+/* Стили для блоков результатов поиска */
+.search-results {
+    background: rgba(0, 212, 170, 0.1);
+    padding: 15px 25px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border-left: 5px solid var(--game-turquoise);
+    color: var(--paper-white);
+    font-weight: 600;
+}
+
+.search-results span {
+    color: var(--game-turquoise);
+    font-weight: 700;
+}
+
+/* Стили для пустых состояний */
+.no-games {
+    text-align: center;
+    padding: 60px 30px;
+    background: var(--asphalt-medium);
+    border-radius: 25px; /* Максимально круглые */
+    background-image: var(--cardboard-texture);
+    border: 2px dashed var(--game-orange);
+    margin: 40px 0;
+}
+
+.no-games h3 {
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.no-games p {
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 25px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Ошибки и сообщения */
+.error-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.error-actions a {
+    margin: 0;
+}
+
+/* 🚪 СТИЛИ ДЛЯ КНОПКИ ВЫХОДА */
+.logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, var(--neon-pink), #ff4569);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px; /* Максимально круглые */
+    font-weight: 700;
+    font-size: 16px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    
+    /* 🔳 КРАСИВАЯ ЗАКРУГЛЕННАЯ ФОРМА */
+
+    box-shadow: 
+        0 0 20px rgba(255, 23, 68, 0.4),
+        0 5px 15px rgba(0,0,0,0.3);
+}
+
+.logout-btn:hover {
+    background: linear-gradient(135deg, #ff4569, var(--neon-pink));
+    transform: translateY(-3px) scale(1.05);
+
+    box-shadow: 
+        0 0 30px rgba(255, 23, 68, 0.6),
+        0 10px 25px rgba(0,0,0,0.4);
+}
+
+.logout-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.6s ease;
+    z-index: 0;
+}
+
+.logout-btn:hover::before {
+    width: 200px;
+    height: 200px;
+}
+
+/* 🎮 НАВИГАЦИОННЫЕ ССЫЛКИ */
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, var(--asphalt-light), #5a6c7d);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px; /* Максимально круглые */
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255,255,255,0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 8px 4px;
+    
+    /* Убираем острые углы, делаем мягкие закругления */
+    clip-path: none;
+}
+
+.nav-link:hover {
+    background: linear-gradient(135deg, var(--game-turquoise), #1dd1a1);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 212, 170, 0.3);
+    border-color: var(--game-turquoise);
+}
+
+/* 🎮 НАВИГАЦИОННЫЕ СЕКЦИИ */
+.navigation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.buyer-navigation, .seller-navigation, .admin-navigation {
+    background: var(--asphalt-medium);
+    padding: 30px;
+    border-radius: 25px; /* Максимально круглые */
+    background-image: var(--cardboard-texture);
+    box-shadow: var(--shadow-card);
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+.nav-section {
+    margin-bottom: 25px;
+}
+
+.nav-section:last-child {
+    margin-bottom: 0;
+}
+
+.nav-section h3 {
+    color: var(--game-orange);
+    margin-bottom: 15px;
+    font-size: 18px;
+    text-align: center;
+    padding: 10px;
+    background: rgba(255, 107, 53, 0.1);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+}
+
+.nav-section .nav-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 8px 0;
+}
+
+/* Улучшенные стили для блока пользователя */
+.user-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 25px;
+    background: var(--asphalt-medium);
+    border-radius: 25px; /* Максимально круглые */
+    background-image: var(--cardboard-texture);
+    box-shadow: var(--shadow-card);
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+.user-header h2 {
+    margin-bottom: 15px;
+}
+
+.user-header .user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    margin: 0;
+}
+
+.user-header .user-info span {
+    color: var(--paper-white);
+    font-size: 16px;
+}
+
+.user-header .user-info strong {
+    color: var(--game-turquoise);
+}
+
+/* 💳 СТИЛИ ДЛЯ CHECKOUT */
+.checkout-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin: 30px 0;
+}
+
+.order-summary {
+    background: var(--asphalt-medium);
+    padding: 30px;
+    border-radius: 25px; /* Максимально круглые */
+    background-image: var(--cardboard-texture);
+    box-shadow: var(--shadow-card);
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+.checkout-form {
+    background: var(--asphalt-medium);
+    padding: 30px;
+    border-radius: 25px; /* Максимально круглые */
+    background-image: var(--cardboard-texture);
+    box-shadow: var(--shadow-card);
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--game-orange);
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--asphalt-light);
+    border-radius: 15px;
+    background: var(--asphalt-dark);
+    color: var(--paper-white);
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--game-orange);
+    box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+    outline: none;
+}
+
+.checkout-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.order-items {
+    margin-top: 20px;
+}
+
+.order-items .cart-item {
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* 🎉 СТИЛИ ДЛЯ СТРАНИЦЫ УСПЕХА */
+.success-page {
+    text-align: center;
+    padding: 40px;
+}
+
+.success-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.success-icon {
+    margin: 30px 0;
+}
+
+.success-message {
+    margin: 30px 0;
+}
+
+.success-message h3 {
+    color: var(--game-turquoise);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.success-message p {
+    color: var(--paper-white);
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.success-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+    .checkout-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .success-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .checkout-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* 🎮 СТРАНИЦА ДЕТАЛЕЙ ИГРЫ */
+.game-details-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin: 30px 0;
+    padding: 30px;
+    background: var(--asphalt-medium);
+    border-radius: 25px;
+    background-image: var(--cardboard-texture);
+    box-shadow: var(--shadow-card);
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+.game-details-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-detail-img {
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s ease;
+}
+
+.game-detail-img:hover {
+    transform: scale(1.05);
+}
+
+.no-image-large {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    background: var(--asphalt-dark);
+    color: var(--game-orange);
+    border-radius: 20px;
+    border: 2px dashed var(--asphalt-light);
+}
+
+.no-image-large span {
+    font-size: 80px;
+    margin-bottom: 15px;
+}
+
+.no-image-large p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+}
+
+.game-details-info {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.game-detail-title {
+    font-size: 32px;
+    color: var(--paper-white);
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.game-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.game-meta p {
+    margin: 0;
+    font-size: 18px;
+    color: var(--paper-white);
+}
+
+.game-meta strong {
+    color: var(--game-orange);
+}
+
+.game-description-full {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.game-description-full h3 {
+    color: var(--game-turquoise);
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.game-description-full p {
+    color: #f0f0f0;
+    line-height: 1.6;
+    font-size: 16px;
+    margin: 0;
+}
+
+.game-pricing {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.game-price-large {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.price-label {
+    font-size: 16px;
+    color: rgba(255,255,255,0.8);
+}
+
+.price-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--gold);
+    text-shadow: 0 0 15px rgba(243, 156, 18, 0.5);
+}
+
+.game-stock-info {
+    text-align: right;
+}
+
+.stock-available {
+    color: var(--game-turquoise);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.stock-unavailable {
+    color: var(--neon-pink);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.game-actions-detailed {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.quantity-selector label {
+    color: var(--game-orange);
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.quantity-selector .quantity-input {
+    width: 80px;
+    padding: 10px;
+    border: 2px solid var(--asphalt-light);
+    border-radius: 10px;
+    background: var(--asphalt-dark);
+    color: var(--paper-white);
+    font-size: 16px;
+    text-align: center;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.action-buttons .btn {
+    flex: 1;
+    min-width: 200px;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .game-details-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .game-detail-title {
+        font-size: 24px;
+    }
+    
+    .game-pricing {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .action-buttons .btn {
+        min-width: auto;
+    }
+}
+
+/* 📊 ТАБЛИЦЫ */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--asphalt-medium);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.data-table th, .data-table td {
+    padding: 20px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.data-table th {
+    background: var(--asphalt-dark);
+    color: var(--game-orange);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.data-table tr:hover {
+    background: rgba(255, 107, 53, 0.1);
+    transform: scale(1.01);
+    transition: all 0.3s ease;
+}
+
+/* 🔔 УВЕДОМЛЕНИЯ */
+.success-notification, .error-notification {
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    
+    /* Анимированный фон */
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+}
+
+.success-notification {
+    background: linear-gradient(45deg, var(--game-turquoise), #1dd1a1, var(--game-turquoise));
+    color: white;
+    border-left: 5px solid #00c896;
+}
+
+.error-notification {
+    background: linear-gradient(45deg, var(--neon-pink), #ff4569, var(--neon-pink));
+    color: white;
+    border-left: 5px solid #e91e63;
+}
+
+/* 📱 НАВИГАЦИЯ */
+.navigation {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 40px 0;
+    padding: 30px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 30px; /* Максимально круглые */
+    
+    /* Эффект игрового поля */
+    background-image: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(255,255,255,0.01) 10px,
+            rgba(255,255,255,0.01) 20px
+        );
+}
+
+/* Дополнительные игровые элементы */
+.user-info {
+    background: var(--asphalt-medium);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border-left: 5px solid var(--game-turquoise);
+    background-image: var(--cardboard-texture);
+}
+
+.user-info p {
+    color: #ecf0f1;
+    margin: 0;
+    font-size: 16px;
+}
+
+.empty-cart, .empty-wishlist {
+    text-align: center;
+    padding: 60px 30px;
+    background: var(--asphalt-medium);
+    border-radius: 25px; /* Максимально круглые */
+    background-image: var(--cardboard-texture);
+    border: 2px dashed var(--game-orange);
+}
+
+.empty-cart h3, .empty-wishlist h3 {
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.empty-cart p, .empty-wishlist p {
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 25px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Эффекты для изображений товаров */
+.no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    background: var(--asphalt-dark);
+    color: var(--game-orange);
+    font-size: 48px;
+    border-radius: 10px;
+    border: 2px dashed var(--asphalt-light);
+}
+
+/* 🎨 АНИМАЦИИ */
+
+/* Анимация радужного текста */
+@keyframes rainbow-text {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Анимация градиентного фона */
+@keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Пульсация для кнопок избранного */
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.wishlist-btn:hover {
+    animation: heartbeat 0.8s ease-in-out;
+}
+
+/* Эффект загрузки страницы */
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 📱 АДАПТИВНОСТЬ */
+@media (max-width: 1024px) {
+    .games-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+    }
+    
+    .content-box {
+        padding: 30px 20px;
+        margin: 15px;
+    }
+    
+    .cart-item {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .cart-summary {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .cart-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .games-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    
+    .navigation {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    .cart-summary h3 {
+        font-size: 18px;
+    }
+    
+    .total-price {
+        font-size: 20px;
+    }
+    
+    .item-details h4 {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .content-box {
+        padding: 20px 15px;
+        margin: 10px;
+        border-radius: 15px;
+    }
+    
+    .game-card {
+        border-radius: 15px;
+    }
+    
+    .games-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+/* Скрытие скроллбара с сохранением функциональности */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--asphalt-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--game-orange);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--game-turquoise);
+}
+
+/* ===== REVIEWS STYLING ===== */
+.reviews-section {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.reviews-section h3 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.add-review-section {
+    margin-bottom: 1.5rem;
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.review-item {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1.2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    color: #2d3748; /* Black text color */
+}
+
+.review-item:hover {
+    transform: translateY(-2px);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.review-author {
+    color: #2d3748; /* Dark text */
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.review-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.stars {
+    display: flex;
+    gap: 2px;
+    font-size: 18px;
+}
+
+.star.filled {
+    color: #ffd700; /* Gold stars */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.star.empty {
+    color: #e2e8f0; /* Light gray empty stars */
+}
+
+.rating-text {
+    font-weight: 600;
+    color: #2d3748; /* Dark text */
+    font-size: 16px;
+}
+
+.review-date {
+    color: #4a5568; /* Medium gray */
+    font-size: 14px;
+}
+
+.review-text {
+    color: #2d3748; /* Dark text */
+    line-height: 1.6;
+    margin-top: 0.8rem;
+    font-size: 16px;
+}
+
+.review-text p {
+    color: #2d3748; /* Ensure paragraph text is dark */
+    margin: 0;
+}
+
+.no-reviews {
+    text-align: center;
+    padding: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-style: italic;
+}
+
+/* Review Form Styling */
+.review-form-section {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    margin: 1rem 0;
+}
+
+.game-info-mini {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 1.5rem;
+    border-radius: 12px;
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+.game-mini-details {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.game-mini-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.game-mini-info p {
+    margin: 0.3rem 0;
+    opacity: 0.9;
+}
+
+.rating-input select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: white;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.help-text {
+    color: #718096;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+/* Seller Reviews Styling */
+.stats-section {
+    margin-bottom: 2rem;
+}
+
+.stats-card {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    padding: 1.5rem;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+}
+
+.stats-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.stats-card p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.reviews-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.review-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.review-game-info {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 1rem;
+    color: white;
+}
+
+.review-game-info h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.2rem;
+}
+
+.game-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.review-content {
+    padding: 1.5rem;
+    background: white;
+    color: #2d3748;
+}
+
+.reviewer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.reviewer-info strong {
+    color: #2d3748;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.reviewer-info small {
+    color: #4a5568;
+    font-size: 14px;
+}
+
+.rating-number {
+    font-weight: 600;
+    color: #2d3748;
+    margin-left: 0.5rem;
+    font-size: 16px;
+}
+
+/* My Reviews Styling */
+.my-reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.my-review-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.my-review-card:hover {
+    transform: translateY(-3px);
+}
+
+.review-game-section {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+}
+
+.game-thumbnail {
+    flex-shrink: 0;
+}
+
+.review-game-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.no-image-small {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.game-info h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.2rem;
+}
+
+.game-details {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin: 0.5rem 0;
+}
+
+.my-review-content {
+    padding: 1.5rem;
+}
+
+.review-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.rating-display {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.review-text-display h5 {
+    color: #4a5568;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.review-text-display p {
+    color: #2d3748;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #718096;
+}
+
+.empty-state h3 {
+    color: #4a5568;
+    margin-bottom: 1rem;
+}
+
+.empty-state p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+/* Responsive Design for Reviews */
+@media (max-width: 768px) {
+    .review-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .review-rating {
+        margin-top: 0.5rem;
+    }
+    
+    .game-mini-details {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .review-game-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .game-meta {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    
+    .review-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Fix text visibility in reviews - force dark text */
+.review-card p, .review-card strong, .review-card span:not(.stars),
+.review-item p, .review-item strong, .review-item span:not(.stars),
+.review-form-section p, .review-form-section label,
+.review-text, .review-author, .rating-text, .rating-number {
+    color: #2d3748 !important;
+    font-weight: 500;
+}
+
+.review-card .stars span, .review-item .stars span {
+    color: #ffd700 !important;
+    font-size: 18px;
+}
+
+.review-game-info h4 {
+    color: white !important; /* Keep game titles white on colored background */
+}

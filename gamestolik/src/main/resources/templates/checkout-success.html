@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ оформлен - Gamestolik</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <div class="success-page">
+            <h2>🎉 Заказ успешно оформлен!</h2>
+            
+            <!-- Уведомления -->
+            <div th:if="${successMessage}" class="success-notification">
+                <p th:text="${successMessage}"></p>
+            </div>
+            
+            <div class="success-content">
+                <div class="success-icon">
+                    <span style="font-size: 80px;">✅</span>
+                </div>
+                
+                <div class="success-message">
+                    <h3>Спасибо за покупку!</h3>
+                    <p>Ваш заказ принят и будет обработан в ближайшее время.</p>
+                    <p>Информация о статусе заказа будет отправлена на ваш email.</p>
+                </div>
+                
+                <div class="success-actions">
+                    <a th:href="@{/my-orders}" class="btn btn-primary btn-lg">📋 Мои заказы</a>
+                    <a th:href="@{/catalog}" class="btn btn-secondary">🎮 Продолжить покупки</a>
+                    <a th:href="@{/}" class="btn btn-secondary">🏠 На главную</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

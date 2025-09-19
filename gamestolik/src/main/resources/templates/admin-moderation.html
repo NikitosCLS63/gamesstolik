@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Модерация контента - Администратор</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <div class="header-section">
+            <h2>🔍 Панель модерации</h2>
+            <a th:href="@{/}" class="btn btn-secondary">🏠 На главную</a>
+        </div>
+
+        <!-- Уведомления -->
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <!-- Игры на модерации -->
+        <div class="moderation-section">
+            <h3>🎮 Игры ожидающие модерации</h3>
+            
+            <div th:if="${#lists.isEmpty(pendingGames)}" class="empty-state">
+                <p>✅ Нет игр, ожидающих модерации</p>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(pendingGames)}" class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Изображение</th>
+                            <th>Название</th>
+                            <th>Продавец</th>
+                            <th>Жанр</th>
+                            <th>Цена</th>
+                            <th>Описание</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="game : ${pendingGames}">
+                            <td>
+                                <img th:if="${game.imageUrl}" 
+                                     th:src="${game.imageUrl}" 
+                                     th:alt="${game.title}"
+                                     class="game-thumbnail">
+                                <span th:unless="${game.imageUrl}" class="no-image">Нет изображения</span>
+                            </td>
+                            <td th:text="${game.title}"></td>
+                            <td th:text="${game.createdBy}"></td>
+                            <td th:text="${game.genre ?: 'Не указан'}"></td>
+                            <td th:text="${game.price + ' ₽'}"></td>
+                            <td class="description-cell" th:text="${game.description ?: 'Нет описания'}"></td>
+                            <td class="actions">
+                                <form style="display: inline;" th:action="@{/admin/moderate/games/approve/{id}(id=${game.id})}" method="post">
+                                    <button type="submit" class="btn btn-sm btn-success">✅ Одобрить</button>
+                                </form>
+                                <form style="display: inline;" th:action="@{/admin/moderate/games/reject/{id}(id=${game.id})}" method="post">
+                                    <input type="text" name="reason" placeholder="Причина отклонения" class="reason-input">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Вы уверены, что хотите отклонить эту игру?')">❌ Отклонить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Категории на модерации -->
+        <div class="moderation-section">
+            <h3>📂 Категории ожидающие модерации</h3>
+            
+            <div th:if="${#lists.isEmpty(pendingCategories)}" class="empty-state">
+                <p>✅ Нет категорий, ожидающих модерации</p>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(pendingCategories)}" class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Название категории</th>
+                            <th>Создатель</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="category : ${pendingCategories}">
+                            <td th:text="${category.name}"></td>
+                            <td th:text="${category.createdBy}"></td>
+                            <td class="actions">
+                                <form style="display: inline;" th:action="@{/admin/moderate/categories/approve/{id}(id=${category.id})}" method="post">
+                                    <button type="submit" class="btn btn-sm btn-success">✅ Одобрить</button>
+                                </form>
+                                <form style="display: inline;" th:action="@{/admin/moderate/categories/reject/{id}(id=${category.id})}" method="post">
+                                    <input type="text" name="reason" placeholder="Причина отклонения" class="reason-input">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Вы уверены, что хотите отклонить эту категорию?')">❌ Отклонить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>ℹ️ Рекомендации по модерации</h3>
+            <ul>
+                <li><strong>Игры:</strong> Проверьте корректность названия, описания, цены и изображения</li>
+                <li><strong>Категории:</strong> Убедитесь, что название категории осмысленно и не дублирует существующие</li>
+                <li><strong>Отклонение:</strong> Всегда указывайте причину отклонения для обратной связи с продавцами</li>
+                <li><strong>Одобрение:</strong> Одобренный контент сразу становится доступным покупателям</li>
+            </ul>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать игру - Продавец</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <div class="header-section">
+            <h2>✏️ Редактировать игру</h2>
+            <a th:href="@{/seller/games}" class="btn btn-secondary">← Назад к моим играм</a>
+        </div>
+
+        <!-- Уведомления -->
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <!-- Форма редактирования игры -->
+        <form class="form-container" th:action="@{/seller/games/update/{id}(id=${game.id})}" method="post" enctype="multipart/form-data" th:object="${game}">
+            <div class="form-group">
+                <label for="title">Название игры *</label>
+                <input type="text" id="title" th:field="*{title}" maxlength="500" required>
+            </div>
+
+            <div class="form-group">
+                <label for="genre">Жанр</label>
+                <input type="text" id="genre" th:field="*{genre}" maxlength="200" placeholder="Например: Action, RPG, Strategy">
+            </div>
+
+            <div class="form-group">
+                <label for="category">Категория</label>
+                <select id="category" th:field="*{category}">
+                    <option value="">Выберите категорию</option>
+                    <option th:each="cat : ${categories}" 
+                            th:value="${cat.id}" 
+                            th:text="${cat.name}"
+                            th:selected="${cat.id == game.category?.id}"
+                            th:if="${cat.moderated}"></option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="price">Цена (₽) *</label>
+                    <input type="number" id="price" th:field="*{price}" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="stock">Количество на складе *</label>
+                    <input type="number" id="stock" th:field="*{stock}" min="0" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Описание</label>
+                <textarea id="description" th:field="*{description}" rows="4" maxlength="2000" placeholder="Подробное описание игры (максимум 2000 символов)"></textarea>
+                <small class="char-counter">Осталось символов: <span id="desc-counter">2000</span></small>
+            </div>
+
+            <!-- Текущее изображение -->
+            <div class="form-group" th:if="${game.imageUrl}">
+                <label>Текущее изображение</label>
+                <div class="current-image">
+                    <img th:src="${game.imageUrl}" th:alt="${game.title}" class="preview-image">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="imageFile">Новое изображение (оставьте пустым, чтобы сохранить текущее)</label>
+                <input type="file" id="imageFile" name="imageFile" accept="image/*">
+                <small class="form-help">Поддерживаемые форматы: JPG, PNG, GIF. Максимальный размер: 10MB</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">💾 Сохранить изменения</button>
+                <a th:href="@{/seller/games}" class="btn btn-secondary">❌ Отмена</a>
+            </div>
+        </form>
+
+        <div class="warning-box" th:unless="${game.moderated}">
+            <h3>⚠️ Внимание</h3>
+            <p>Эта игра находится на модерации. После внесения изменений потребуется повторная модерация.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>ℹ️ Важная информация</h3>
+            <ul>
+                <li>Изменения в играх требуют повторной модерации</li>
+                <li>После редактирования игра может стать недоступной для покупки до одобрения</li>
+                <li>Убедитесь, что вся информация корректна перед отправкой</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+// Character counter for description field
+document.addEventListener('DOMContentLoaded', function() {
+    const descriptionField = document.getElementById('description');
+    const counter = document.getElementById('desc-counter');
+    const maxLength = 2000;
+    
+    if (descriptionField && counter) {
+        function updateCounter() {
+            const currentLength = descriptionField.value.length;
+            const remaining = maxLength - currentLength;
+            counter.textContent = remaining;
+            
+            if (remaining < 100) {
+                counter.style.color = '#e74c3c';
+            } else if (remaining < 300) {
+                counter.style.color = '#f39c12';
+            } else {
+                counter.style.color = '#27ae60';
+            }
+        }
+        
+        descriptionField.addEventListener('input', updateCounter);
+        updateCounter(); // Initial count
+    }
+});
+</script>
+</body>
+</html>

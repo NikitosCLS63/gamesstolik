@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать категорию - Продавец</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <div class="header-section">
+            <h2>✏️ Редактировать категорию</h2>
+            <a th:href="@{/seller/categories}" class="btn btn-secondary">← Назад к моим категориям</a>
+        </div>
+
+        <!-- Уведомления -->
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <!-- Форма редактирования категории -->
+        <form class="form-container" th:action="@{/seller/categories/update/{id}(id=${category.id})}" method="post" th:object="${category}">
+            <div class="form-group">
+                <label for="name">Название категории *</label>
+                <input type="text" id="name" th:field="*{name}" required placeholder="Например: Экшн, Стратегии, Головоломки">
+                <small class="form-help">Выберите понятное и описательное название</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">💾 Сохранить изменения</button>
+                <a th:href="@{/seller/categories}" class="btn btn-secondary">❌ Отмена</a>
+            </div>
+        </form>
+
+        <div class="warning-box" th:unless="${category.moderated}">
+            <h3>⚠️ Внимание</h3>
+            <p>Эта категория находится на модерации. После внесения изменений потребуется повторная модерация.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>ℹ️ Важная информация</h3>
+            <ul>
+                <li>Изменения в категориях требуют повторной модерации</li>
+                <li>После редактирования категория может стать недоступной до одобрения</li>
+                <li>Создавайте полезные и осмысленные категории</li>
+                <li>Избегайте дублирования существующих категорий</li>
+            </ul>
+        </div>
+    </div>
+</div>
+</body>
+</html>

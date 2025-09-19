@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои отзывы - Gamestolik</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <h2>📝 Мои отзывы</h2>
+        
+        <!-- Статистика -->
+        <div class="stats-section">
+            <div class="stats-card">
+                <h3>📊 Ваша активность</h3>
+                <p><strong>Всего отзывов:</strong> <span th:text="${#lists.size(reviews)}"></span></p>
+                <p th:if="${!reviews.isEmpty()}">
+                    <strong>Средняя оценка:</strong> 
+                    <span th:text="${#numbers.formatDecimal(reviews.stream().mapToInt(r -> r.rating).average().orElse(0), 1, 1)}"></span>/5.0
+                </p>
+            </div>
+        </div>
+        
+        <!-- Список моих отзывов -->
+        <div class="my-reviews-list" th:if="${!reviews.isEmpty()}">
+            <div class="my-review-card" th:each="review : ${reviews}">
+                <div class="review-game-section">
+                    <div class="game-thumbnail">
+                        <img th:if="${review.game.imageUrl}" 
+                             th:src="${review.game.imageUrl}" 
+                             th:alt="${review.game.title}"
+                             class="review-game-img">
+                        <div th:unless="${review.game.imageUrl}" class="no-image-small">
+                            <span>📷</span>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h4 th:text="${review.game.title}"></h4>
+                        <p class="game-details">
+                            <span th:text="'Жанр: ' + ${review.game.genre}"></span><br>
+                            <span th:text="'Цена: ' + ${review.game.price} + ' ₽'"></span>
+                        </p>
+                        <a th:href="@{/catalog/game/{id}(id=${review.game.id})}" class="btn btn-sm btn-secondary">
+                            👁️ Посмотреть игру
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="my-review-content">
+                    <div class="review-meta">
+                        <div class="rating-display">
+                            <span class="stars">
+                                <span th:each="star : ${#numbers.sequence(1, 5)}" 
+                                      th:class="${star <= review.rating} ? 'star filled' : 'star empty'">⭐</span>
+                            </span>
+                            <span class="rating-text" th:text="'Ваша оценка: ' + ${review.rating} + '/5'"></span>
+                        </div>
+                        <div class="review-date">
+                            <small th:text="'Отзыв от ' + ${#temporals.format(review.createdAt, 'dd.MM.yyyy HH:mm')}"></small>
+                        </div>
+                    </div>
+                    
+                    <div class="review-text-display">
+                        <h5>Ваш отзыв:</h5>
+                        <p th:text="${review.text}"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Пустое состояние -->
+        <div class="no-reviews" th:if="${reviews.isEmpty()}">
+            <div class="empty-state">
+                <h3>📝 У вас пока нет отзывов</h3>
+                <p>Вы еще не оставили ни одного отзыва. Купите игру и поделитесь своими впечатлениями!</p>
+                <a th:href="@{/catalog}" class="btn btn-primary">🛒 Перейти в каталог</a>
+            </div>
+        </div>
+        
+        <!-- Навигация -->
+        <div class="navigation">
+            <a th:href="@{/catalog}" class="btn btn-secondary">🛒 Каталог</a>
+            <a th:href="@{/my-orders}" class="btn btn-secondary">📋 Мои заказы</a>
+            <a th:href="@{/}" class="btn btn-secondary">🏠 На главную</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

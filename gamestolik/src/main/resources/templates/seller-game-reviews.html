@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Отзывы на игру - Продавец</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <div class="header-section">
+            <h2>⭐ Отзывы на игру</h2>
+            <div class="header-actions">
+                <a th:href="@{/seller/reviews}" class="btn btn-secondary">← Все отзывы</a>
+                <a th:href="@{/seller/games}" class="btn btn-primary">🎮 Мои игры</a>
+            </div>
+        </div>
+
+        <!-- Информация об игре -->
+        <div class="game-info-section" th:if="${!#lists.isEmpty(reviews)}">
+            <div class="game-summary">
+                <h3 th:text="${reviews[0].game.title}"></h3>
+                <div class="game-details">
+                    <span class="game-genre" th:if="${reviews[0].game.genre}" th:text="${reviews[0].game.genre}"></span>
+                    <span class="game-price" th:text="${reviews[0].game.price + ' ₽'}"></span>
+                </div>
+            </div>
+            
+            <!-- Статистика отзывов для игры -->
+            <div class="game-reviews-stats">
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <span class="stat-label">Отзывов:</span>
+                        <span class="stat-value" th:text="${#lists.size(reviews)}"></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Средняя оценка:</span>
+                        <span class="stat-value">
+                            <span th:text="${#numbers.formatDecimal(reviews.stream().mapToInt(r -> r.rating).average().orElse(0.0), 1, 1)}"></span>
+                            <span class="stars-small">
+                                <span th:each="i : ${#numbers.sequence(1, 5)}" 
+                                      th:class="${i <= reviews.stream().mapToInt(r -> r.rating).average().orElse(0.0)} ? 'star-sm filled' : 'star-sm empty'">⭐</span>
+                            </span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Список отзывов -->
+        <div class="reviews-list-detailed">
+            <div th:each="review : ${reviews}" class="review-card-detailed">
+                <div class="review-header-detailed">
+                    <div class="reviewer-info-detailed">
+                        <div class="reviewer-avatar">👤</div>
+                        <div class="reviewer-details">
+                            <div class="reviewer-name" th:text="${review.user.name}"></div>
+                            <div class="review-date" th:if="${review.createdAt}" th:text="${#temporals.format(review.createdAt, 'dd MMMM yyyy')}"></div>
+                        </div>
+                    </div>
+                    <div class="review-rating-detailed">
+                        <div class="stars-large">
+                            <span th:each="i : ${#numbers.sequence(1, 5)}" 
+                                  th:class="${i <= review.rating} ? 'star-lg filled' : 'star-lg empty'">⭐</span>
+                        </div>
+                        <div class="rating-text" th:text="${review.rating + ' из 5'}"></div>
+                    </div>
+                </div>
+                
+                <div class="review-content-detailed">
+                    <p class="review-text-detailed" th:text="${review.text}"></p>
+                </div>
+            </div>
+            
+            <div th:if="${#lists.isEmpty(reviews)}" class="empty-state">
+                <div class="empty-icon">⭐</div>
+                <h3>Нет отзывов на эту игру</h3>
+                <p>На эту игру пока не оставили отзывов. Попробуйте улучшить описание или снизить цену.</p>
+                <a th:href="@{/seller/games}" class="btn btn-primary">🎮 Редактировать игру</a>
+            </div>
+        </div>
+
+        <!-- Анализ отзывов -->
+        <div class="reviews-analysis" th:if="${!#lists.isEmpty(reviews)}">
+            <h3>📊 Анализ отзывов</h3>
+            <div class="analysis-grid">
+                <div class="analysis-card positive">
+                    <div class="analysis-number" th:text="${reviews.stream().filter(r -> r.rating >= 4).count()}"></div>
+                    <div class="analysis-label">Положительные (4-5 ⭐)</div>
+                </div>
+                <div class="analysis-card neutral">
+                    <div class="analysis-number" th:text="${reviews.stream().filter(r -> r.rating == 3).count()}"></div>
+                    <div class="analysis-label">Нейтральные (3 ⭐)</div>
+                </div>
+                <div class="analysis-card negative">
+                    <div class="analysis-number" th:text="${reviews.stream().filter(r -> r.rating <= 2).count()}"></div>
+                    <div class="analysis-label">Негативные (1-2 ⭐)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

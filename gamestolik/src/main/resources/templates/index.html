@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gamestolik - Главная</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <!-- Заголовок в зависимости от роли -->
+        <div th:if="${isAuthenticated}" class="user-header">
+            <h2 th:if="${userRole == 'ADMIN'}">🛡️ Панель администратора</h2>
+            <h2 th:if="${userRole == 'BUYER'}">🎮 Каталог игр Gamestolik</h2>
+            <h2 th:if="${userRole == 'SELLER'}">🏪 Панель продавца</h2>
+            <div class="user-info">
+                <span>Добро пожаловать, <strong th:text="${username}"></strong>!</span>
+                <a th:href="@{/logout}" class="logout-btn">🚺 Выйти</a>
+            </div>
+        </div>
+        
+        <!-- Гостевой заголовок -->
+        <h2 th:unless="${isAuthenticated}">🎮 Добро пожаловать в Gamestolik!</h2>
+        
+        <div class="navigation-grid">
+            <!-- Навигация для покупателей -->
+            <div th:if="${!isAuthenticated or userRole == 'BUYER'}" class="buyer-navigation">
+                <div class="nav-section">
+                    <h3>🛒 Магазин</h3>
+                    <a th:href="@{/catalog}" class="nav-link">🎮 Каталог игр</a>
+                    <a th:if="${isAuthenticated and userRole == 'BUYER'}" th:href="@{/cart}" class="nav-link">🛒 Моя корзина</a>
+                    <a th:if="${isAuthenticated and userRole == 'BUYER'}" th:href="@{/wishlist/my}" class="nav-link">❤️ Мои желания</a>
+                    <a th:if="${isAuthenticated and userRole == 'BUYER'}" th:href="@{/my-orders}" class="nav-link">📋 Мои заказы</a>
+                </div>
+                
+                <div th:unless="${isAuthenticated}" class="nav-section">
+                    <h3>🔐 Авторизация</h3>
+                    <a th:href="@{/login}" class="nav-link">🔑 Вход</a>
+                    <a th:href="@{/registration}" class="nav-link">📝 Регистрация</a>
+                </div>
+            </div>
+            
+            <!-- Навигация для продавцов -->
+            <div th:if="${userRole == 'SELLER'}" class="seller-navigation">
+                <div class="nav-section">
+                    <h3>📦 Управление товарами</h3>
+                    <a th:href="@{/seller/games}" class="nav-link">🎲 Мои игры</a>
+                    <a th:href="@{/seller/games/add}" class="nav-link">➕ Добавить игру</a>
+                </div>
+                
+                <div class="nav-section">
+                    <h3>📂 Управление категориями</h3>
+                    <a th:href="@{/seller/categories}" class="nav-link">📂 Мои категории</a>
+                    <a th:href="@{/seller/categories/add}" class="nav-link">➕ Добавить категорию</a>
+                </div>
+
+                <div class="nav-section">
+                    <h3>📊 Статистика</h3>
+                    <a th:href="@{/seller/reviews}" class="nav-link">⭐ Отзывы на товары</a>
+                </div>
+
+
+            </div>
+            
+            <!-- Навигация для администраторов -->
+            <div th:if="${userRole == 'ADMIN'}" class="admin-navigation">
+                <div class="nav-section">
+                    <h3>📦 Управление товарами</h3>
+                    <a th:href="@{/games}" class="nav-link">🎲 Управление играми</a>
+                    <a th:href="@{/categories}" class="nav-link">📂 Управление категориями</a>
+                    <a th:href="@{/admin/moderate}" class="nav-link">🔍 Модерация товаров</a>
+                </div>
+                
+                <div class="nav-section">
+                    <h3>👥 Пользователи и заказы</h3>
+                    <a th:href="@{/users}" class="nav-link">👤 Управление пользователями</a>
+                    <a th:href="@{/orders}" class="nav-link">📋 Управление заказами</a>
+                </div>
+                <div class="nav-section">
+                    <h3>🔍 Просмотр</h3>
+                    <a th:href="@{/catalog}" class="nav-link">👀 Посмотреть каталог</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Оформление заказа - Gamestolik</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <h2>💳 Оформление заказа</h2>
+        
+        <!-- Уведомления -->
+        <div th:if="${successMessage}" class="success-notification">
+            <p th:text="${successMessage}"></p>
+        </div>
+        <div th:if="${errorMessage}" class="error-notification">
+            <p th:text="${errorMessage}"></p>
+        </div>
+        
+        <div class="checkout-content">
+            <!-- Информация о заказе -->
+            <div class="order-summary">
+                <h3>📦 Ваш заказ</h3>
+                <div class="cart-summary">
+                    <div class="total-price">
+                        <span>Общая сумма: <strong th:text="${cartTotal + ' ₽'}"></strong></span>
+                    </div>
+                </div>
+                
+                <div class="order-items">
+                    <div class="cart-item" th:each="item : ${cartItems}">
+                        <div class="item-image">
+                            <img th:if="${item.game.imageUrl}" 
+                                 th:src="${item.game.imageUrl}" 
+                                 th:alt="${item.game.title}"
+                                 class="game-image-small">
+                            <div th:unless="${item.game.imageUrl}" class="no-image">📷</div>
+                        </div>
+                        
+                        <div class="item-details">
+                            <h4 th:text="${item.game.title}"></h4>
+                            <p class="item-price" th:text="${item.game.price + ' ₽'}"></p>
+                            <p class="item-quantity" th:text="'Количество: ' + ${item.quantity}"></p>
+                        </div>
+                        
+                        <div class="item-total">
+                            <strong th:text="${item.totalPrice + ' ₽'}"></strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Форма оформления заказа -->
+            <div class="checkout-form">
+                <h3>📝 Данные для доставки</h3>
+                <form th:action="@{/checkout}" method="post">
+                    <div class="form-group">
+                        <label for="deliveryAddress">📍 Адрес доставки:</label>
+                        <textarea id="deliveryAddress" 
+                                  name="deliveryAddress" 
+                                  placeholder="Введите полный адрес доставки..."
+                                  required
+                                  rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="paymentMethod">💳 Способ оплаты:</label>
+                        <select id="paymentMethod" name="paymentMethod" required>
+                            <option value="">Выберите способ оплаты</option>
+                            <option value="BANK_TRANSFER">🏦 Банковский перевод</option>
+                            <option value="CASH">💰 Наличными при получении</option>
+                        </select>
+                    </div>
+                    
+                    <div class="checkout-actions">
+                        <a th:href="@{/cart}" class="btn btn-secondary">← Назад к корзине</a>
+                        <button type="submit" class="btn btn-success btn-lg">💳 Оформить заказ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог игр - Gamestolik</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <h2>🎮 Каталог игр</h2>
+        
+        <!-- Уведомления -->
+        <div th:if="${successMessage}" class="alert alert-success success-notification" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-error error-notification" th:text="${errorMessage}"></div>
+        
+        <!-- Поиск и фильтры -->
+        <div class="catalog-filters">
+            <form method="get" class="filter-form">
+                <div class="search-section">
+                    <input type="text" name="search" th:value="${searchTerm}" 
+                           placeholder="🔍 Поиск игр по названию, описанию или жанру...">
+                    <select name="category">
+                        <option value="">📂 Все категории</option>
+                        <option th:each="cat : ${categories}" 
+                                th:value="${cat.id}" 
+                                th:text="${cat.name}"
+                                th:selected="${cat.id == selectedCategory}"></option>
+                    </select>
+                    <button type="submit">Найти</button>
+                    <a th:href="@{/catalog}" class="clear-filters">Сбросить</a>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Результаты поиска -->
+        <div class="search-results" th:if="${searchTerm != null and !searchTerm.isEmpty()}">
+            <p>Результаты поиска по запросу: "<span th:text="${searchTerm}"></span>" 
+               - найдено <span th:text="${games.size()}"></span> игр(ы)</p>
+        </div>
+        
+        <!-- Сетка игр -->
+        <div class="games-grid">
+            <div class="game-card" th:each="game : ${games}">
+                <div class="game-image">
+                    <img th:src="${game.imageUrl}" th:alt="${game.title}" 
+                         onerror="this.src='/images/no-image.svg'">
+                    <div class="game-overlay" th:if="${game.stock <= 0}">
+                        <span class="out-of-stock">Нет в наличии</span>
+                    </div>
+                </div>
+                
+                <div class="game-info">
+                    <h3 class="game-title" th:text="${game.title}"></h3>
+                    <p class="game-genre" th:if="${game.genre}" th:text="'🏷️ ' + ${game.genre}"></p>
+                    <p class="game-category" th:if="${game.category}" th:text="'📂 ' + ${game.category.name}"></p>
+                    <p class="game-description" th:text="${game.description}"></p>
+                    
+                    <div class="game-footer">
+                        <div class="game-price">
+                            <span class="price" th:text="'₽' + ${game.price}"></span>
+                        </div>
+                        <div class="game-stock">
+                            <span th:if="${game.stock > 0}" class="in-stock" th:text="'📦 ' + ${game.stock} + ' шт.'"></span>
+                            <span th:unless="${game.stock > 0}" class="out-of-stock">❌ Нет в наличии</span>
+                        </div>
+                    </div>
+                    
+                    <div class="game-actions">
+                        <a th:href="@{/catalog/game/{id}(id=${game.id})}" class="btn btn-secondary btn-sm">Подробнее</a>
+                        <a th:if="${game.stock > 0}" 
+                           th:href="@{/cart/add/{id}(id=${game.id})}" 
+                           class="btn btn-primary btn-sm">
+                           🛒 Корзина
+                        </a>
+                        <span th:unless="${game.stock > 0}" class="btn btn-disabled btn-sm">Недоступно</span>
+                        <a th:href="@{/wishlist/add/{id}(id=${game.id})}" 
+                           class="btn btn-danger btn-sm wishlist-btn">
+                           ❤️
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Сообщение если игр нет -->
+        <div class="no-games" th:if="${games.empty}">
+            <h3>😔 Игры не найдены</h3>
+            <p>Попробуйте изменить параметры поиска или выбрать другую категорию.</p>
+            <a th:href="@{/catalog}" class="btn-back">Посмотреть все игры</a>
+        </div>
+        
+        <div class="navigation">
+            <a th:href="@{/}" class="btn btn-secondary">🏠 На главную</a>
+            <a th:href="@{/cart}" class="btn btn-primary">🛒 Моя корзина</a>
+            <a th:href="@{/wishlist/my}" class="btn btn-danger">❤️ Мои желания</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

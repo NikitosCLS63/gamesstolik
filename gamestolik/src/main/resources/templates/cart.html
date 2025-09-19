@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина - Gamestolik</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <h2>🛒 Моя корзина</h2>
+        
+        <div class="user-info">
+            <p>Пользователь: <strong th:text="${username}"></strong></p>
+        </div>
+        
+        <!-- Уведомления -->
+        <div th:if="${successMessage}" class="success-notification">
+            <p th:text="${successMessage}"></p>
+        </div>
+        <div th:if="${errorMessage}" class="error-notification">
+            <p th:text="${errorMessage}"></p>
+        </div>
+        
+        <div class="cart-content">
+            <!-- Корзина с товарами -->
+            <div th:if="${!isEmpty}" class="cart-items">
+                <div class="cart-summary">
+                    <h3>📦 Товаров в корзине: <span th:text="${itemCount}"></span></h3>
+                    <div class="total-price">
+                        <span>Общая сумма: <strong th:text="${cartTotal + ' ₽'}"></strong></span>
+                    </div>
+                </div>
+                
+                <div class="cart-table">
+                    <div class="cart-item" th:each="item : ${cartItems}">
+                        <div class="item-image">
+                            <img th:if="${item.game.imageUrl}" 
+                                 th:src="${item.game.imageUrl}" 
+                                 th:alt="${item.game.title}"
+                                 class="game-image-small">
+                            <div th:unless="${item.game.imageUrl}" class="no-image">📷</div>
+                        </div>
+                        
+                        <div class="item-details">
+                            <h4 th:text="${item.game.title}"></h4>
+                            <p class="item-price" th:text="${item.game.price + ' ₽'}"></p>
+                            <p th:if="${item.game.category}" 
+                               class="item-category" 
+                               th:text="'Категория: ' + ${item.game.category.name}"></p>
+                        </div>
+                        
+                        <div class="item-quantity">
+                            <form th:action="@{/cart/update/{id}(id=${item.game.id})}" method="post" class="quantity-form">
+                                <label for="quantity">Количество:</label>
+                                <input type="number" 
+                                       name="quantity" 
+                                       th:value="${item.quantity}" 
+                                       min="1" 
+                                       th:max="${item.game.stock}"
+                                       class="quantity-input">
+                                <button type="submit" class="btn btn-secondary btn-sm">✅ Обновить</button>
+                            </form>
+                        </div>
+                        
+                        <div class="item-total">
+                            <strong th:text="${item.totalPrice + ' ₽'}"></strong>
+                        </div>
+                        
+                        <div class="item-actions">
+                            <a th:href="@{/cart/remove/{id}(id=${item.game.id})}" 
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Удалить товар из корзины?')">🗑️ Удалить</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cart-actions">
+                    <a th:href="@{/cart/clear}" 
+                       class="btn btn-warning"
+                       onclick="return confirm('Очистить всю корзину?')">🧹 Очистить корзину</a>
+                    <a th:href="@{/checkout}" class="btn btn-success btn-lg">💳 Оформить заказ</a>
+                </div>
+            </div>
+            
+            <!-- Пустая корзина -->
+            <div th:if="${isEmpty}" class="empty-cart">
+                <h3>😔 Корзина пустая</h3>
+                <p>Добавьте игры из каталога, чтобы они появились здесь.</p>
+                <a th:href="@{/catalog}" class="btn btn-primary">🎮 Перейти в каталог</a>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <a th:href="@{/catalog}" class="btn btn-secondary">← Назад к каталогу</a>
+            <a th:href="@{/}" class="btn btn-secondary">🏠 На главную</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить категорию - Продавец</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <div class="header-section">
+            <h2>➕ Добавить новую категорию</h2>
+            <a th:href="@{/seller/categories}" class="btn btn-secondary">← Назад к моим категориям</a>
+        </div>
+
+        <!-- Уведомления -->
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <!-- Форма добавления категории -->
+        <form class="form-container" th:action="@{/seller/categories/add}" method="post" th:object="${category}">
+            <div class="form-group">
+                <label for="name">Название категории *</label>
+                <input type="text" id="name" th:field="*{name}" required placeholder="Например: Экшн, Стратегии, Головоломки">
+                <small class="form-help">Выберите понятное и описательное название</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">💾 Сохранить категорию</button>
+                <a th:href="@{/seller/categories}" class="btn btn-secondary">❌ Отмена</a>
+            </div>
+        </form>
+
+        <div class="info-box">
+            <h3>ℹ️ Важная информация</h3>
+            <ul>
+                <li>Все новые категории проходят модерацию администрацией</li>
+                <li>После одобрения категория станет доступна для всех продавцов</li>
+                <li>Создавайте полезные и осмысленные категории</li>
+                <li>Избегайте дублирования существующих категорий</li>
+                <li>Используйте понятные названия без сленга и сокращений</li>
+            </ul>
+        </div>
+
+        <div class="tips-box">
+            <h3>💡 Рекомендации по названиям</h3>
+            <div class="tips-grid">
+                <div class="tip-good">
+                    <h4>✅ Хорошие примеры:</h4>
+                    <ul>
+                        <li>Ролевые игры</li>
+                        <li>Стратегии в реальном времени</li>
+                        <li>Головоломки</li>
+                        <li>Спортивные симуляторы</li>
+                    </ul>
+                </div>
+                <div class="tip-bad">
+                    <h4>❌ Плохие примеры:</h4>
+                    <ul>
+                        <li>Игры</li>
+                        <li>Разное</li>
+                        <li>РПГ</li>
+                        <li>Прикольные</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои желания - Gamestolik</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <h2>❤️ Мои желания</h2>
+        
+        <div class="user-info">
+            <p>Пользователь: <strong th:text="${username}"></strong></p>
+        </div>
+        
+        <!-- Уведомления -->
+        <div th:if="${successMessage}" class="success-notification">
+            <p th:text="${successMessage}"></p>
+        </div>
+        <div th:if="${errorMessage}" class="error-notification">
+            <p th:text="${errorMessage}"></p>
+        </div>
+        
+        <div class="wishlist-content">
+            <!-- Список желаний с товарами -->
+            <div th:if="${!isEmpty}" class="wishlist-items">
+                <div class="wishlist-summary">
+                    <h3>📦 Игр в списке желаний: <span th:text="${wishlistItems.size()}"></span></h3>
+                </div>
+                
+                <div class="games-grid">
+                    <div class="game-card" th:each="item : ${wishlistItems}">
+                        <div class="game-image">
+                            <img th:if="${item.game.imageUrl}" 
+                                 th:src="${item.game.imageUrl}" 
+                                 th:alt="${item.game.title}"
+                                 class="game-thumbnail">
+                            <div th:unless="${item.game.imageUrl}" class="no-image">📷</div>
+                        </div>
+                        
+                        <div class="game-info">
+                            <h3 class="game-title" th:text="${item.game.title}"></h3>
+                            <p class="game-price" th:text="${item.game.price + ' ₽'}"></p>
+                            <p th:if="${item.game.category}" 
+                               class="game-category" 
+                               th:text="'Категория: ' + ${item.game.category.name}"></p>
+                            <p th:if="${item.game.description}" 
+                               class="game-description" 
+                               th:text="${item.game.description.length() > 100 ? item.game.description.substring(0, 100) + '...' : item.game.description}"></p>
+                        </div>
+                        
+                        <div class="game-status">
+                            <span th:if="${item.game.stock > 0}" 
+                                  class="stock-available" 
+                                  th:text="'В наличии: ' + ${item.game.stock}"></span>
+                            <span th:unless="${item.game.stock > 0}" 
+                                  class="stock-unavailable">Нет в наличии</span>
+                        </div>
+                        
+                        <div class="game-actions">
+                            <a th:if="${item.game.stock > 0}" 
+                               th:href="@{/cart/add/{id}(id=${item.game.id})}" 
+                               class="btn btn-primary btn-sm">🛒 В корзину</a>
+                            <span th:unless="${item.game.stock > 0}" 
+                                  class="btn btn-disabled btn-sm">Недоступно</span>
+                            <a th:href="@{/wishlist/remove/{id}(id=${item.game.id})}" 
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Удалить из списка желаний?')">🗑️ Удалить</a>
+                            <a th:href="@{/game/{id}(id=${item.game.id})}" 
+                               class="btn btn-secondary btn-sm">🔍 Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Пустой список желаний -->
+            <div th:if="${isEmpty}" class="empty-wishlist">
+                <h3>💭 Список желаний пуст</h3>
+                <p>Добавьте понравившиеся игры в избранное, нажав на кнопку ❤️ рядом с товаром.</p>
+                <a th:href="@{/catalog}" class="btn btn-primary">🎮 Перейти в каталог</a>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <a th:href="@{/catalog}" class="btn btn-secondary">← Назад к каталогу</a>
+            <a th:href="@{/cart}" class="btn btn-primary">🛒 Моя корзина</a>
+            <a th:href="@{/}" class="btn btn-secondary">🏠 На главную</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

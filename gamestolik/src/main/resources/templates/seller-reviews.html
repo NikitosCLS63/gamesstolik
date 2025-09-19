@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Отзывы на мои товары - Gamestolik</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <h2>💬 Отзывы покупателей на ваши товары</h2>
+        
+        <!-- Статистика -->
+        <div class="stats-section">
+            <div class="stats-card">
+                <h3>📊 Статистика отзывов</h3>
+                <p><strong>Всего отзывов:</strong> <span th:text="${reviews.size()}">0</span></p>
+            </div>
+        </div>
+        
+        <!-- Список отзывов -->
+        <div class="reviews-list-section">
+            <div class="reviews-container" th:if="${!reviews.empty}">
+                <div class="review-card" th:each="review : ${reviews}">
+                    <div class="review-game-info">
+                        <h4 th:text="${review.game.title}">Название игры</h4>
+                        <div class="game-meta">
+                            <span>Жанр: <span th:text="${review.game.genre}">Жанр</span></span>
+                            <span>Цена: <span th:text="${review.game.price}">0</span> ₽</span>
+                        </div>
+                    </div>
+                    
+                    <div class="review-content">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <strong th:text="${review.user.name}">Покупатель</strong>
+                                <small th:text="${review.createdAt}">Дата</small>
+                            </div>
+                            <div class="review-rating">
+                                <span class="stars">
+                                    <span th:text="${review.rating}">5</span>/5 ⭐
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="review-text">
+                            <p th:text="${review.text}">Текст отзыва</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="no-reviews" th:if="${reviews.empty}">
+                <div class="empty-state">
+                    <h3>😔 Пока нет отзывов</h3>
+                    <p>На ваши товары пока не оставили отзывов. Продолжайте работать качественно!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Навигация -->
+        <div class="navigation">
+            <a th:href="@{/seller/games}" class="btn btn-secondary">📦 Мои товары</a>
+            <a th:href="@{/seller}" class="btn btn-secondary">👤 Панель продавца</a>
+            <a th:href="@{/}" class="btn btn-secondary">🏠 На главную</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

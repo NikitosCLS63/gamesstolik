@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список пользователей</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <h2>Управление пользователями</h2>
+        
+        <!-- Форма добавления нового пользователя -->
+        <div class="form-section">
+            <h3>Добавить нового пользователя</h3>
+            <form th:action="@{/users/add}" method="post">
+                <input type="text" name="name" placeholder="Имя пользователя" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Пароль" required>
+                <select name="role" required>
+                    <option value="">Выберите роль</option>
+                    <option value="USER">USER</option>
+                    <option value="ADMIN">ADMIN</option>
+                </select>
+                <button type="submit">Добавить пользователя</button>
+            </form>
+        </div>
+
+        <!-- Список пользователей -->
+        <div class="list-section">
+            <h3>Список пользователей</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Имя</th>
+                        <th>Email</th>
+                        <th>Роль</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.id}"></td>
+                        <td th:text="${user.name}"></td>
+                        <td th:text="${user.email}"></td>
+                        <td th:text="${user.role}"></td>
+                        <td>
+                            <form th:action="@{/users/update/{id}(id=${user.id})}" method="post" style="display:inline;">
+                                <input type="text" th:value="${user.name}" name="name" size="10">
+                                <input type="email" th:value="${user.email}" name="email" size="15">
+                                <button type="submit">Изменить</button>
+                            </form>
+                            <a th:href="@{/users/delete/{id}(id=${user.id})}" 
+                               onclick="return confirm('Вы уверены?')" class="delete-btn">Удалить</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="navigation">
+            <a th:href="@{/}">На главную</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

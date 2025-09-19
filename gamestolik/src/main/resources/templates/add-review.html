@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Оставить отзыв - Gamestolik</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <h2>✨ Оставить отзыв</h2>
+        
+        <!-- Информация об игре -->
+        <div class="game-info-mini">
+            <h3>Отзыв на игру: <span th:text="${game.title}"></span></h3>
+            <div class="game-mini-details">
+                <img th:if="${game.imageUrl}" 
+                     th:src="${game.imageUrl}" 
+                     th:alt="${game.title}"
+                     class="game-mini-img">
+                <div class="game-mini-info">
+                    <p><strong>Жанр:</strong> <span th:text="${game.genre}"></span></p>
+                    <p><strong>Цена:</strong> <span th:text="${game.price}"></span> ₽</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Уведомления -->
+        <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+        
+        <!-- Форма отзыва -->
+        <div class="review-form-section">
+            <form th:action="@{/reviews/my/add/{gameId}(gameId=${game.id})}" method="post">
+                
+                <!-- Рейтинг -->
+                <div class="form-group">
+                    <label for="rating">⭐ Оценка (1-5 звезд):</label>
+                    <div class="rating-input">
+                        <select id="rating" name="rating" required>
+                            <option value="">Выберите оценку</option>
+                            <option value="5">⭐⭐⭐⭐⭐ (5) - Отлично</option>
+                            <option value="4">⭐⭐⭐⭐ (4) - Хорошо</option>
+                            <option value="3">⭐⭐⭐ (3) - Нормально</option>
+                            <option value="2">⭐⭐ (2) - Плохо</option>
+                            <option value="1">⭐ (1) - Ужасно</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Текст отзыва -->
+                <div class="form-group">
+                    <label for="text">💬 Ваш отзыв:</label>
+                    <textarea id="text" name="text" 
+                              placeholder="Поделитесь своим мнением об игре..." 
+                              rows="6" required></textarea>
+                    <small class="help-text">Опишите ваши впечатления от игры, что понравилось, что нет</small>
+                </div>
+                
+                <!-- Кнопки -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        📝 Опубликовать отзыв
+                    </button>
+                    <a th:href="@{/catalog/game/{id}(id=${game.id})}" class="btn btn-secondary">
+                        ❌ Отмена
+                    </a>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Навигация -->
+        <div class="navigation">
+            <a th:href="@{/catalog/game/{id}(id=${game.id})}" class="btn btn-secondary">← Назад к игре</a>
+            <a th:href="@{/catalog}" class="btn btn-secondary">📂 Каталог</a>
+            <a th:href="@{/}" class="btn btn-secondary">🏠 На главную</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

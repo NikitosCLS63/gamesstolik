@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои заказы - Покупатель</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <div class="header-section">
+            <h2>📋 Мои заказы</h2>
+            <div class="header-actions">
+                <a th:href="@{/catalog}" class="btn btn-success">🛒 Продолжить покупки</a>
+                <a th:href="@{/}" class="btn btn-secondary">🏠 На главную</a>
+            </div>
+        </div>
+
+        <!-- Уведомления -->
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <!-- Список заказов -->
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>№ Заказа</th>
+                        <th>Дата заказа</th>
+                        <th>Статус</th>
+                        <th>Сумма</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="order : ${orders}">
+                        <td th:text="'#' + ${order.id}"></td>
+                        <td th:text="${#temporals.format(order.orderDate, 'dd.MM.yyyy HH:mm')}"></td>
+                        <td>
+                            <span th:switch="${order.status}">
+                                <span th:case="'PENDING'" class="status-pending">⏳ Ожидает обработки</span>
+                                <span th:case="'PROCESSING'" class="status-processing">⚙️ В обработке</span>
+                                <span th:case="'SHIPPED'" class="status-shipped">📦 Отправлен</span>
+                                <span th:case="'DELIVERED'" class="status-delivered">✅ Доставлен</span>
+                                <span th:case="'CANCELLED'" class="status-cancelled">❌ Отменен</span>
+                                <span th:case="*" class="status-unknown">❓ Неизвестно</span>
+                            </span>
+                        </td>
+                        <td th:text="${order.totalAmount + ' ₽'}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(orders)}">
+                        <td colspan="5" class="text-center">
+                            <div class="empty-state">
+                                <p>У вас пока нет заказов</p>
+                                <a th:href="@{/catalog}" class="btn btn-primary">🛒 Начать покупки</a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-box">
+            <h3>ℹ️ Информация о заказах</h3>
+            <ul>
+                <li><strong>Ожидает обработки</strong> - Заказ принят и ожидает подтверждения</li>
+                <li><strong>В обработке</strong> - Заказ обрабатывается нашими менеджерами</li>
+                <li><strong>Отправлен</strong> - Заказ отправлен курьерской службой</li>
+                <li><strong>Доставлен</strong> - Заказ успешно доставлен</li>
+                <li><strong>Отменен</strong> - Заказ был отменен</li>
+            </ul>
+        </div>
+    </div>
+</div>
+</body>
+</html>

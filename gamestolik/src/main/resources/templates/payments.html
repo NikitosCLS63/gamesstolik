@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список платежей</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="content-box">
+        <h2>Управление платежами</h2>
+        
+        <!-- Форма добавления нового платежа -->
+        <div class="form-section">
+            <h3>Добавить новый платеж</h3>
+            <form th:action="@{/payments/add}" method="post">
+                <input type="number" name="orderId" placeholder="ID заказа" required>
+                <input type="number" step="0.01" name="amount" placeholder="Сумма" required>
+                <input type="date" name="paymentDate" required>
+                <select name="paymentMethod" required>
+                    <option value="">Выберите способ оплаты</option>
+                    <option value="CREDIT_CARD">Кредитная карта</option>
+                    <option value="DEBIT_CARD">Дебетовая карта</option>
+                    <option value="PAYPAL">PayPal</option>
+                    <option value="BANK_TRANSFER">Банковский перевод</option>
+                    <option value="CASH">Наличные</option>
+                </select>
+                <select name="status" required>
+                    <option value="">Выберите статус</option>
+                    <option value="PENDING">В ожидании</option>
+                    <option value="COMPLETED">Завершён</option>
+                    <option value="FAILED">Неудачный</option>
+                    <option value="CANCELLED">Отменён</option>
+                </select>
+                <button type="submit">Добавить платеж</button>
+            </form>
+        </div>
+
+        <!-- Список платежей -->
+        <div class="list-section">
+            <h3>Список платежей</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Заказ</th>
+                        <th>Сумма</th>
+                        <th>Дата платежа</th>
+                        <th>Способ оплаты</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="payment : ${payments}">
+                        <td th:text="${payment.id}"></td>
+                        <td th:text="${payment.order?.id}"></td>
+                        <td th:text="${payment.amount}"></td>
+                        <td th:text="${payment.paymentDate}"></td>
+                        <td th:text="${payment.paymentMethod}"></td>
+                        <td th:text="${payment.status}"></td>
+                        <td>
+                            <form th:action="@{/payments/update/{id}(id=${payment.id})}" method="post" style="display:inline;">
+                                <select name="status">
+                                    <option th:value="${payment.status}" th:text="${payment.status}" selected></option>
+                                    <option value="PENDING">В ожидании</option>
+                                    <option value="COMPLETED">Завершён</option>
+                                    <option value="FAILED">Неудачный</option>
+                                    <option value="CANCELLED">Отменён</option>
+                                </select>
+                                <button type="submit">Изменить</button>
+                            </form>
+                            <a th:href="@{/payments/delete/{id}(id=${payment.id})}" 
+                               onclick="return confirm('Вы уверены?')" class="delete-btn">Удалить</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="navigation">
+            <a th:href="@{/}">На главную</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
