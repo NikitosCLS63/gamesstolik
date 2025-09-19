@@ -7,8 +7,8 @@ spring:
     name: gameshop
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/gamesloikdb
-    username: postgres
+    url: "путь к бд"
+    username: "имя"
     password: "пароль"
     driver-class-name: org.postgresql.Driver
 
